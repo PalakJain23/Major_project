@@ -1,0 +1,105 @@
+<% layout("/layout/boilerplate") %>
+
+<body class="container mt-4 text-center">
+
+  <!-- Title -->
+  <h3 class="mb-4"><%= listing.title %></h3>
+
+  <!-- Center Card Section -->
+  <div class="d-flex justify-content-center">
+    <div class="card shadow-sm" style="width: 24rem;">
+      <img src="<%= listing.image.url %>" class="card-img-top" alt="Listing image">
+
+      <div class="card-body">
+        <h5 class="card-title"><%= listing.title %></h5>
+        <p class="card-text">Owner By- <i><%= listing.owner.username %></i></p>
+        <p><%= listing.description %></p>
+        <p class="card-text fw-bold text-success">₹ <%= listing.price.toLocaleString("en-IN") %></p>
+        <p class="card-text">
+          <strong>Location:</strong> <%= listing.location %>, <%= listing.country %>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Extra details (also centered) -->
+  <div class="d-flex justify-content-center">
+    <ul class="list-group list-group-flush mt-3" style="max-width: 24rem;">
+      <li class="list-group-item"><strong>Title:</strong> <%= listing.title %></li>
+      <li class="list-group-item"><strong>Description:</strong> <%= listing.description %></li>
+      <li class="list-group-item"><strong>Price:</strong> ₹ <%= listing.price.toLocaleString("en-IN") %></li>
+      <li class="list-group-item"><strong>Location:</strong> <%= listing.location %></li>
+      <li class="list-group-item"><strong>Country:</strong> <%= listing.country %></li>
+    </ul>
+  </div>
+
+  <!-- Action Buttons -->
+  <% if (currentUser && currentUser._id.equals(listing.owner._id)) { %>
+    <div class="mt-4 d-flex justify-content-center gap-2">
+      <a href="/listings/<%= listing._id %>/edit" class="btn btn-warning">Edit</a>
+
+      <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE"
+            onsubmit="return confirm('Are you sure you want to delete this listing?');">
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+
+      <a href="/listings" class="btn btn-secondary">Back to Listings</a>
+    </div>
+  <% } %>
+
+  <!-- Reviews Section -->
+  <div class="container mt-5 text-start">
+    <hr/>
+    <% if (currentUser) { %>
+      <h4>Leave a Review</h4>
+      <form class="mb-3" action="/listings/<%= listing._id %>/reviews" method="POST" novalidate>
+  
+        <fieldset class="starability-checkmark">
+        <legend>Rating:</legend>
+        <input 
+           type="radio" 
+           id="no-rate" 
+           class="input-no-rate" 
+           name="review[rating]" 
+           value="0" 
+           checked 
+           aria-label="No rating." />
+        <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+        <label for="first-rate1" title="Terrible">1 star</label>
+        <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+        <label for="first-rate2" title="Not good">2 stars</label>
+        <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+        <label for="first-rate3" title="Average">3 stars</label>
+        <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+        <label for="first-rate4" title="Very good">4 stars</label>
+        <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+        <label for="first-rate5" title="Amazing">5 stars</label>
+        </fieldset>
+        <div class="mb-3 mt-3">
+          <label for="comment" class="form-label">Comments</label>
+          <textarea name="review[comment]" id="comment" cols="20" rows="5" class="form-control" required></textarea>
+          <div class="invalid-feedback">Please add some Comments for Review</div>
+        </div>
+        <button class="btn btn-outline-dark">Submit</button>
+      </form>
+    <% } %>
+    <hr/>
+
+    <p><b>All reviews</b></p>
+    <div class="row">
+      <% for (review of listing.reviews) { %>
+        <div class="card-body col-6 ms-3 mb-3">
+          <h5 class="card-title">
+            <%= review.author ? review.author.username : "Anonymous" %></h5>
+          <p class="starability-result card-text" data-rating = "<%= review.rating %>"></p>
+          <p class="card-text"><%= review.comment %></p>
+          
+        
+          <form method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+            <button class="btn btn-sm btn-dark">Delete</button>
+          </form>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</body>

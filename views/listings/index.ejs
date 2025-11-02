@@ -1,0 +1,134 @@
+<% layout("/layout/boilerplate") %>
+
+<body>
+  <style>
+    /* 🔹 Horizontal scrollable filter bar */
+    #filters {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;       /* Hide scrollbar for Firefox */
+      -ms-overflow-style: none;    /* Hide scrollbar for IE & Edge */
+      gap: 1rem;
+      padding: 0.8rem 1rem;
+      align-items: center;
+    }
+
+    #filters::-webkit-scrollbar {
+      display: none;               /* Hide scrollbar for Chrome/Safari */
+    }
+
+    .filter {
+      flex: 0 0 auto;
+      text-align: center;
+      cursor: pointer;
+      min-width: 60px;             /* Smaller size for icons & text */
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .filter:hover {
+      transform: scale(1.1);
+      color: #ff6600;
+    }
+
+    .filter i {
+      font-size: 1.1rem;           /* Small icons */
+      margin-bottom: 0.2rem;
+    }
+
+    .filter p {
+      font-size: 0.7rem;           /* Small text */
+      margin: 0;
+    }
+
+    .listing-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .listing-card {
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s ease;
+    }
+
+    .listing-card:hover {
+      transform: scale(1.02);
+    }
+
+    .tax-info {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+    }
+
+    .tax-toggle {
+      flex: 0 0 auto;
+      border: 1px solid #ccc;
+      border-radius: 1rem;
+      height: 3rem;
+      display: flex;
+      align-items: center;
+      padding: 0 0.8rem;
+      white-space: nowrap;
+    }
+  </style>
+
+  <!-- 🔹 Filter bar (horizontally scrollable) -->
+  <div id="filters">
+    <div class="filter"><i class="fa-brands fa-firefox"></i><p>Trending</p></div>
+    <div class="filter"><i class="fa-solid fa-bed"></i><p>Rooms</p></div>
+    <div class="filter"><i class="fa-solid fa-mountain-city"></i><p>Iconic City</p></div>
+    <div class="filter"><i class="fa-solid fa-mountain"></i><p>Mountains</p></div>
+    <div class="filter"><i class="fa-solid fa-umbrella-beach"></i><p>Beach</p></div>
+    <div class="filter"><i class="fa-solid fa-igloo"></i><p>Cabins</p></div>
+    <div class="filter"><i class="fa-solid fa-tree"></i><p>Nature</p></div>
+    <div class="filter"><i class="fa-solid fa-city"></i><p>Urban</p></div>
+    <div class="filter"><i class="fa-solid fa-water"></i><p>Lake View</p></div>
+    <div class="filter"><i class="fa-solid fa-campground"></i><p>Camping</p></div>
+    <div class="filter"><i class="fa-solid fa-snowflake"></i><p>Snow</p></div>
+
+    <!-- 🔹 Tax toggle at the end -->
+    <div class="tax-toggle">
+      <div class="form-check form-switch m-0">
+        <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+        <label class="form-check-label ms-2" for="switchCheckDefault"> Display With Taxes</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔹 Listings grid -->
+  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+    <% for (let listing of allListings) { %>
+      <div class="col mb-4">
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+          <div class="card listing-card">
+            <img 
+              src="<%= listing.image.url %>" 
+              class="card-img-top"
+              alt="listing_image"
+              style="height: 20rem; object-fit: cover;" 
+            />
+            <div class="card-body">
+              <h5 class="card-title"><b><%= listing.title %></b></h5>
+              <p class="card-text"><%= listing.description %></p>
+              <p class="card-text">
+                <strong>₹ <%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %></strong>
+                <span class="tax-info"> +18% GST</span>
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+    <% } %>
+  </div>
+</body>
+
+<script>
+  // ✅ Toggle visibility of tax info
+  document.getElementById("switchCheckDefault").addEventListener("change", (e) => {
+    const taxInfos = document.querySelectorAll(".tax-info");
+    taxInfos.forEach(tax => {
+      tax.style.display = e.target.checked ? "inline" : "none";
+    });
+  });
+</script>

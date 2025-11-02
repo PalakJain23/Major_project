@@ -1,0 +1,94 @@
+<style>
+  /* 🔹 Custom Search Button */
+  .btn-search {
+    background-color: #fe424d;
+    color: aliceblue;
+    border: none;
+  }
+
+  .btn-search:hover {
+    background-color: #e83e49;
+    color: white;
+  }
+
+  /* 🔹 Navbar Styling */
+  .navbar {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .navbar-brand i {
+    color: #fe424d;
+    font-size: 1.6rem;
+  }
+
+  .nav-link {
+    color: #333;
+    font-weight: 500;
+    margin-right: 0.8rem;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    color: #fe424d;
+  }
+
+  .form-control {
+    border-radius: 1.5rem;
+    padding: 0.4rem 1rem;
+  }
+
+  .btn-search {
+    border-radius: 1.5rem;
+    padding: 0.4rem 1rem;
+  }
+</style>
+
+<nav class="navbar navbar-expand-md sticky-top border-bottom">
+  <div class="container-fluid">
+    <!-- 🔹 Logo -->
+    <a class="navbar-brand" href="/listings"><i class="fa-solid fa-compass"></i></a>
+
+    <!-- 🔹 Navbar Toggle -->
+    <button 
+      class="navbar-toggler" 
+      type="button" 
+      data-bs-toggle="collapse" 
+      data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- 🔹 Navbar Links -->
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+      <!-- Left section -->
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+
+      <!-- Center Search Bar -->
+      <form class="d-flex mx-auto" role="search" style="max-width: 300px;">
+        <input class="form-control me-2" type="search" placeholder="Search Destinations" />
+        <button class="btn btn-search" type="submit">Search</button>
+      </form>
+
+      <!-- Right section -->
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Airbnb Your Home</a>
+
+        <% if (!currentUser) { %>
+          <a class="nav-link" href="/signup"><b>Sign Up</b></a>
+          <a class="nav-link" href="/login"><b>Login</b></a>
+        <% } %>
+
+        <% if (currentUser) { %>
+          <a class="nav-link" href="/logout">Log Out</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
